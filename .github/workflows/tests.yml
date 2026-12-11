@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install Tk support and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+      - name: Compile application and helper scripts
+        run: |
+          python -m py_compile \
+            nuclex.py nuclex_analytics.py nuclex_ultimate.py \
+            scripts/smoke_gui.py scripts/prepublish_check.py scripts/check_release_metadata.py
+      - name: Check shell script syntax
+        run: sh -n install.sh run.sh uninstall.sh scripts/prepublish_check.sh
+      - name: Check release metadata consistency
+        run: python scripts/check_release_metadata.py
+      - name: Check repository publication hygiene
+        run: ./scripts/prepublish_check.sh
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run GUI smoke test
+        run: xvfb-run -a python scripts/smoke_gui.py

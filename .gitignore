@@ -1,0 +1,84 @@
+# Python bytecode and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Runtime configuration and secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets*.yaml
+secrets*.yml
+secret*.json
+credentials*.json
+
+# Local scan targets, traffic captures, logs and reports
+.targets
+targets.txt
+target-list.txt
+*.har
+*.pcap
+*.log
+reports/
+output/
+results/
+scan-results/
+NucLeX/reports/
+
+# Test / build artifacts
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local release archives
+NucLeX_KaliLinux_*.zip
+
+# Additional credential and local runtime artifacts
+*.der
+*.csr
+*.crt
+*.cer
+*.jks
+*.keystore
+*.mobileprovision
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+*.bak
+*.backup
+*.dump
+*.secret
+*.secrets
+.envrc
+.nuclei-ignore
+.nuclei-cache/

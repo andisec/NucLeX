@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  If you use or reference NucLeX in academic or technical work, please cite
+  this software release.
+title: NucLeX
+version: 0.5.3
+date-released: 2026-12-10
+repository-code: https://github.com/andisec/NucLeX
+license: MIT
+type: software
+authors:
+  - name: AndiSec
+abstract: >-
+  NucLeX is an independent Linux desktop interface for configuring,
+  launching, monitoring, and organizing the local Nuclei CLI. Nuclei remains
+  the only vulnerability-scanning engine integrated by the application.
+keywords:
+  - NucLeX
+  - Nuclei
+  - cybersecurity
+  - vulnerability assessment
+  - desktop application

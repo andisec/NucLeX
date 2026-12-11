@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability report
+    url: https://github.com/andisec
+    about: Do not publish security vulnerabilities in public issues. Contact the maintainer privately and read SECURITY.md.
+  - name: User guide and troubleshooting
+    url: https://github.com/andisec/NucLeX/blob/main/docs/USER_GUIDE.md
+    about: Read the user guide before opening a usage question.
